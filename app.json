@@ -40,6 +40,23 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#070B14"
+    "backgroundColor": "#070B14",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "65c3b7db-0fbd-42ee-8caf-5ed0011362cc"
+      }
+    },
+    "owner": "veerms",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/65c3b7db-0fbd-42ee-8caf-5ed0011362cc"
+    }
   }
 }

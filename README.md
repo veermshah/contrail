@@ -29,3 +29,11 @@ npx tsc --noEmit && npx expo lint && npx expo-doctor
 ```
 
 Data: AeroDataBox, adsbdb.com, adsb.lol (ODbL).
+
+## Always-on Expo Go link (no dev server)
+
+The app is published with EAS Update, so Expo Go loads it from Expo's servers even when no dev server is running:
+
+`exps://u.expo.dev/65c3b7db-0fbd-42ee-8caf-5ed0011362cc?channel-name=main&runtime-version=exposdk:58.0.0`
+
+Open it on an iPhone with Expo Go signed in as the project owner. After changing code, publish again with `npx eas-cli@latest update --branch main --platform ios --environment production --message "..."` (or `npm run publish:go`). The link keeps working until the Expo Go app moves past SDK 58; then upgrade the project's SDK and republish.
