@@ -12,7 +12,7 @@ export type FlightCandidate = Omit<Flight, 'id' | 'addedAt'>;
 
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
-function withDistance<T extends FlightCandidate>(f: T): T {
+export function withDistance<T extends FlightCandidate>(f: T): T {
   if (f.distanceKm) return f;
   const a = f.departure.airport, b = f.arrival.airport;
   if (a.lat == null || a.lon == null || b.lat == null || b.lon == null) return f;
