@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { getJson } from './api/http';
-import { addFlight, type FlightCandidate } from './flights';
+import { addFlight, withDistance, type FlightCandidate } from './flights';
 
 const SEEN_KEY = 'contrail:seed-seen';
 
@@ -15,7 +15,7 @@ export async function importSeed(): Promise<number> {
   for (const c of list) {
     const key = `${c.number}|${c.dateLocal}|${c.departure.airport.iata}`;
     if (seen.has(key)) continue;
-    await addFlight(c);
+    await addFlight(withDistance(c));
     seen.add(key);
     added++;
   }
