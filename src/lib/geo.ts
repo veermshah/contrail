@@ -67,10 +67,13 @@ export function regionFor(points: LatLon[], padding = 1.4) {
   const lons = points.map((p) => p.longitude);
   const minLat = Math.min(...lats), maxLat = Math.max(...lats);
   const minLon = Math.min(...lons), maxLon = Math.max(...lons);
+  // MapKit throws (and crashes the app) on spans beyond 180° latitude / 360° longitude.
+  const latitudeDelta = Math.min(Math.max((maxLat - minLat) * padding, 2), 170);
+  const half = latitudeDelta / 2;
   return {
-    latitude: (minLat + maxLat) / 2,
+    latitude: Math.min(Math.max((minLat + maxLat) / 2, -90 + half), 90 - half),
     longitude: (minLon + maxLon) / 2,
-    latitudeDelta: Math.max((maxLat - minLat) * padding, 2),
-    longitudeDelta: Math.max((maxLon - minLon) * padding, 2),
+    latitudeDelta,
+    longitudeDelta: Math.min(Math.max((maxLon - minLon) * padding, 2), 350),
   };
 }
