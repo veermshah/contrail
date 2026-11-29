@@ -20,7 +20,7 @@ function splitAtPlane(path: LatLon[], plane?: LatLon) {
   return { flown: [...path.slice(0, best + 1), plane], rest: [plane, ...path.slice(best + 1)] };
 }
 
-export default function FlightMap({ routes, planes = [], center, style, onPlanePress, inset }: FlightMapProps) {
+export default function FlightMap({ routes, planes = [], center, style, onPlanePress, inset, globe }: FlightMapProps) {
   const paths = useMemo(() => routes.map((r) => ({ r, path: greatCircle(r.from, r.to) })), [routes]);
   const region = useMemo(() => {
     if (center)
@@ -42,15 +42,17 @@ export default function FlightMap({ routes, planes = [], center, style, onPlaneP
   return (
     <MapView
       style={[StyleSheet.absoluteFill, style]}
-      initialRegion={region}
+      {...(globe
+        ? { initialCamera: { center: { latitude: region.latitude, longitude: region.longitude }, altitude: 2.2e7, heading: 0, pitch: 0, zoom: 1 } }
+        : { initialRegion: region })}
       mapPadding={{ top: inset?.top ?? 0, bottom: inset?.bottom ?? 0, left: 0, right: 0 }}
       userInterfaceStyle="dark"
-      mapType="mutedStandard"
+      mapType={globe ? 'hybridFlyover' : 'mutedStandard'}
       showsPointsOfInterests={false}
       showsCompass={false}
       showsUserLocation={!!center}
-      rotateEnabled={false}
-      pitchEnabled={false}>
+      rotateEnabled={!!globe}
+      pitchEnabled={!!globe}>
       {paths.map(({ r, path }) => {
         const { flown, rest } = splitAtPlane(path, single ? { latitude: single.lat, longitude: single.lon } : undefined);
         return (
