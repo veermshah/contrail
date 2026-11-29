@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FlightCard } from '@/components/flight-card';
@@ -52,6 +53,11 @@ export default function Passport() {
       <T variant="title">Passport</T>
       <View style={st.map}>
         <FlightMap routes={routes} />
+        {routes.length > 0 && (
+          <Pressable accessibilityRole="button" accessibilityLabel="Open globe" onPress={() => router.push('/globe')} style={st.globeBtn}>
+            <T style={st.globeText}>🌐 Globe</T>
+          </Pressable>
+        )}
         {routes.length === 0 && (
           <View style={st.empty}>
             <T variant="sub">Your flown routes will appear here.</T>
@@ -96,6 +102,8 @@ const st = StyleSheet.create({
   wrap: { padding: 16, gap: 12 },
   map: { height: 220, borderRadius: 22, overflow: 'hidden', backgroundColor: C.card },
   empty: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
+  globeBtn: { position: 'absolute', right: 10, top: 10, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 16, backgroundColor: '#000a' },
+  globeText: { fontWeight: '700', fontSize: 13 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   stat: { flexGrow: 1, flexBasis: '30%', gap: 4, padding: 14 },
 });

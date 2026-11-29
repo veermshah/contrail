@@ -19,4 +19,6 @@ export type FlightMapProps = {
   /** Space covered by overlaid UI; content is fitted below/above it. */
   inset?: { top?: number; bottom?: number };
   onPlanePress?: (id: string) => void;
+  /** Full 3D satellite globe (iOS flyover) instead of the flat map. */
+  globe?: boolean;
 };

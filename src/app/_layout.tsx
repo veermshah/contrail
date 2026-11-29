@@ -44,6 +44,7 @@ export default function RootLayout() {
         <Stack.Screen name="add" options={{ presentation: 'modal', title: 'Add flight' }} />
         <Stack.Screen name="flight/[id]" options={{ title: '', headerTransparent: true, headerBackTitle: 'Flights' }} />
         <Stack.Screen name="airport/[code]" options={{ title: 'Airport' }} />
+        <Stack.Screen name="globe" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
       </Stack>
     </ThemeProvider>
   );
