@@ -8,6 +8,7 @@ import { Platform } from 'react-native';
 import { registerBackgroundRefresh } from '@/lib/background';
 import { importFromCalendar } from '@/lib/ics';
 import { ensurePermission } from '@/lib/notifications';
+import { importSeed } from '@/lib/seed';
 import { loadFlights } from '@/lib/store';
 import { C } from '@/lib/theme';
 
@@ -22,6 +23,7 @@ export default function RootLayout() {
   useEffect(() => {
     loadFlights()
       .finally(() => SplashScreen.hideAsync())
+      .then(() => importSeed().catch(() => 0))
       .then(() => importFromCalendar())
       .catch(() => {});
     registerBackgroundRefresh().catch(() => {});
