@@ -1,5 +1,9 @@
 # Contrail
 
+[![Contrail demo](media/demo.gif)](media/demo.mp4)
+
+[Watch the 21-second demo](media/demo.mp4)
+
 An original personal flight tracker built with React Native + Expo (SDK 58, Expo Router).
 
 ## Features
